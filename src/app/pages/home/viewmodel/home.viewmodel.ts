@@ -1,15 +1,18 @@
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { ValidateSessionUseCase } from '../../../domain/usecases/auth/validate-session.usecase';
 import { HomeState } from './home.state';
 
 @Injectable()
 export class HomeViewModel {
   protected readonly homeState = inject(HomeState);
   private readonly router = inject(Router);
-  private readonly validateSessionUseCase = inject(ValidateSessionUseCase);
+  //private readonly validateSessionUseCase = inject(ValidateSessionUseCase);
 
   init(): void {
+  //TODO: Validar la session
+
+
+    /* 
     this.validateSessionUseCase.execute().subscribe({
       next: (validation) => {
         if (!validation) {
@@ -17,6 +20,6 @@ export class HomeViewModel {
           this.router.navigate(['/login']);
         }
       },
-    });
+    }); */
   }
 }

@@ -2,14 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginUseCase } from '../../../domain/usecases/auth/login.usecase';
 import { SaveSessionUseCase } from '../../../domain/usecases/auth/save-session.usecase';
-import { ValidateSessionUseCase } from '../../../domain/usecases/auth/validate-session.usecase';
 import { LoginState } from './login.state';
 
 @Injectable()
 export class LoginViewModel {
   public readonly loginState = inject(LoginState);
   private readonly loginUseCase = inject(LoginUseCase);
-  private readonly validateSessionUseCase = inject(ValidateSessionUseCase);
   private readonly saveSessionUseCase = inject(SaveSessionUseCase);
   private readonly router = inject(Router);
 
@@ -39,6 +37,9 @@ export class LoginViewModel {
           if (data.rememberMe) {
             console.log('Guardando token en local');
             this.saveSessionUseCase.execute(session).subscribe();
+          }
+          else if(!data.rememberMe){
+            
           }
           this.router.navigate(['/home']);
         },

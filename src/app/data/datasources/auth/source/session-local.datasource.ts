@@ -1,8 +1,8 @@
 import { Observable } from 'rxjs';
-import { UserSessionEntity } from '../../../../domain/entities/auth/auth.entity';
+import { AuthDbo } from '../local/dbo/auth.dbo';
 
 export abstract class SessionLocalDataSource {
-  abstract get(): Observable<UserSessionEntity | null>;
-  abstract save(session: UserSessionEntity): Observable<void>;
+  abstract get(): Observable<AuthDbo | null>;
+  abstract save(session: AuthDbo): Observable<void>;
   abstract clear(): Observable<void>;
 }

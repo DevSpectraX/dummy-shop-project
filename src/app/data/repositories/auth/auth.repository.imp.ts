@@ -8,12 +8,22 @@ import { AuthDtoToEntity } from './mappers/auth-dto-to-entity.mapper';
 
 @Injectable()
 export class AuthRepositoryImp extends AuthRepository {
-  private readonly remote = inject(AuthRemoteDataSource);
   private readonly local = inject(SessionLocalDataSource);
+  private readonly remote = inject(AuthRemoteDataSource);
   private readonly authDtoToEntityMapper = inject(AuthDtoToEntity);
+
   override login(username: string, password: string): Observable<AuthEntity> {
     return this.remote
       .login(username, password)
       .pipe(map((dto) => this.authDtoToEntityMapper.mapFrom(dto)));
+  }
+  override get(): Observable<AuthEntity | null> {
+    return this.local.get();
+  }
+  override save(session: AuthEntity): Observable<void> {
+    return this.local.save(session);
+  }
+  override clear(): Observable<void> {
+    return this.local.clear();
   }
 }
