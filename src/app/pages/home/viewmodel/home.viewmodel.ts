@@ -1,6 +1,6 @@
-import { inject, Injectable, OnInit } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { ValidateSessionUseCase } from '../../../domain/usecases/validate-session.usecase';
+import { ValidateSessionUseCase } from '../../../domain/usecases/auth/validate-session.usecase';
 import { HomeState } from './home.state';
 
 @Injectable()
@@ -13,11 +13,10 @@ export class HomeViewModel {
     this.validateSessionUseCase.execute().subscribe({
       next: (validation) => {
         if (!validation) {
-          console.log('Valor de Validacion: ', validation)
+          console.log('Valor de Validacion: ', validation);
           this.router.navigate(['/login']);
         }
       },
     });
   }
 }
-

@@ -1,12 +1,12 @@
-import { inject, Injectable, OnInit } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { LoginUseCase } from '../../../domain/usecases/login.usecase';
-import { SaveSessionUseCase } from '../../../domain/usecases/save-session.usecase';
-import { ValidateSessionUseCase } from '../../../domain/usecases/validate-session.usecase';
+import { LoginUseCase } from '../../../domain/usecases/auth/login.usecase';
+import { SaveSessionUseCase } from '../../../domain/usecases/auth/save-session.usecase';
+import { ValidateSessionUseCase } from '../../../domain/usecases/auth/validate-session.usecase';
 import { LoginState } from './login.state';
 
 @Injectable()
-export class LoginViewModel{
+export class LoginViewModel {
   public readonly loginState = inject(LoginState);
   private readonly loginUseCase = inject(LoginUseCase);
   private readonly validateSessionUseCase = inject(ValidateSessionUseCase);

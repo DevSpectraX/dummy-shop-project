@@ -3,7 +3,6 @@ import { Login } from '../../login';
 import { LoginForm } from '../login-form/login-form';
 import { TranslatePipe } from '@ngx-translate/core';
 
-
 @Component({
   imports: [LoginForm, TranslatePipe],
   selector: 'app-welcome-card',

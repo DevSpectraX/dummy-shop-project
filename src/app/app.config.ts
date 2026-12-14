@@ -4,7 +4,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
-import { provideDummyjsonDi } from './data/di/provide-dummy-json.di';
+import { provideDummyjsonDi } from './data/di/auth/provide-dummy-json.di';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,7 +16,7 @@ export const appConfig: ApplicationConfig = {
       lang: 'es',
       fallbackLang: 'es',
       loader: provideTranslateHttpLoader({
-        prefix: '/assets/i18n/', 
+        prefix: '/assets/i18n/',
         suffix: '.json',
       }),
     }),
